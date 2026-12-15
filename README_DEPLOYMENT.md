@@ -4,12 +4,16 @@
 **Home Screen short label:** JHS A&E LS5 Pag-unawa
 **Question bank:** 120 original draft items / 27 curriculum competencies / 3 fixed sets of 40.
 
+## Illustrated reviewer v4.1.1
+
+Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **Pag-unawa reviewer v4.1.1** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
+
+This release checks for app updates on launch and reconnect. Use **Check for updates** on the home screen to check manually. If **Reload reviewer** appears, select it to open the installed update. During a quiz, finish or use **Save & exit** first. The separate question-bank button checks for additional sets.
+
+For future app releases, use a fresh cache name in sw.js and keep VERSION, the index.html appVersion and display labels, the version header in bank/stimulus-figures.js, report-v3-check.json and verify-update-v3.html in sync. The worker checks both the page and illustration versions before replacing the offline copy. Test an upgrade with saved progress and reopen offline before rollout.
+
 ## Publish
-1. Create a new public GitHub repository, e.g., `alskwela-ls5-pagunawa-reviewer-jhs`.
-2. Extract this ZIP. Upload all files from its root to the repository ROOT, not inside a folder.
-3. In Settings > Pages, choose `Deploy from a branch`, `main`, and `/(root)`.
-4. Open the published `https://USERNAME.github.io/REPOSITORY/` link in Chrome.
-5. Add the URL in ALSKwela Glide with an **Open Link** action, not an embedded web view.
+After approval, publish to the existing `alskwela-ls5-pagunawa-reviewer-jhs` main branch. Keep the Pages root and storage keys unchanged. Run `python tools/validate_bank.py` and verify saved progress offline before publishing. Check all three sets on the [public reviewer](https://rantimbol-hue.github.io/alskwela-ls5-pagunawa-reviewer-jhs/) after deployment.
 
 ## Offline use (Android)
 1. Connect to Wi-Fi or mobile data; open the hosted URL directly in Chrome.
@@ -31,5 +35,7 @@
 - sw.js (offline service worker)
 - manifest.webmanifest (installed app metadata)
 - icon-192.png, icon-512.png (Home Screen icons)
-- question_bank_120.json (editable bank; embedded copy is authoritative for this release)
+- question_bank_120.json (archived bank; embedded copy is authoritative for this release)
 - .nojekyll
+
+- bank/stimulus-figures.js (offline visuals and text alternatives for practice and reports)
