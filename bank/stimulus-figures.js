@@ -1,4 +1,4 @@
-/* JHS LS5 Pag-unawa stimuli v4.1.3. Original classroom facsimiles, never live messages.
+/* JHS LS5 Pag-unawa stimuli v4.1.4. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls5Figures = (() => {
   const figures=new Map();
@@ -359,3 +359,40 @@ globalThis.ls5Figures = (() => {
   chat(118,'Mensahe ng kaklase','Kaklase~Nawalan ako ng trabaho. Nalulungkot ako sa nangyari.');
   return figures;
 })();
+
+// Retain the illustration (or text-only stimulus) used by pre-update snapshots.
+((figures)=>{
+  function register(id,height,stimulus,description,draw){
+    const old=figures.get(id);
+    figures.set(id,{width:320,height,description,previous:{stimulus,figure:old},draw:g=>draw(g,old)});
+  }
+  register('LS5-JHS-027',193,"","Halimbawang eksibit ng mga mag-aaral sa Maynila. A — bulaklak na iginuhit sa pamamagitan ng mga linya. B — bulaklak na binuo mula sa makukulay na hugis sa madilim na likuran.",(g,old)=>{
+    old.draw({...g, label:(value,...args)=>g.label(value==="Dalawang likhang biswal"?"Eksibit sa Maynila":value,...args)});
+  });
+  register('LS5-JHS-090',242,"","Halimbawang eksibit sa Cebu. Gumawa si Nilo ng limbag ng isang dahon. Sa pahintulot niya, gumamit si Lira ng parehong hugis ng dahon nang apat na beses sa isang digital na disenyo.",(g)=>{
+    g.box(0,0,320,242,"#eff6fa");
+    g.box(0,0,320,32,"#153456");
+    g.label("Cebu • Halimbawang eksibit",10,22,15,true,"#ffffff");
+    g.box(9,44,145,121,"#fff5db");
+    g.box(165,44,145,121,"#153456");
+    const leaf=(x,y,scale,fill)=>{
+      const at=(a,b)=>[x+scale*a,y+scale*b];
+      const edge=sign=>Array.from({length:21},(_,i)=>{
+        const t=i/20;
+        return at(sign*88*t*(1-t),-70*t*(1-t)-77*t*t);
+      });
+      g.path([...edge(-1),...edge(1).reverse()],{closed:true,fill});
+      for(const [a,b,c,d] of [[0,0,0,-64],[0,-22,-14,-38],[0,-22,14,-38],[0,-40,-10,-51],[0,-40,10,-51]])
+        g.path([at(a,b),at(c,d)],{stroke:"#ffffff",weight:2.5*scale});
+    };
+    leaf(82,150,1.2,"#30534f");
+    leaf(208,100,0.65,"#d45b35");
+    leaf(266,100,0.65,"#10856f");
+    leaf(208,156,0.65,"#10856f");
+    leaf(266,156,0.65,"#d45b35");
+    g.label("Limbag ni Nilo",25,184,14,true,"#153456");
+    g.label("Digital ni Lira",189,184,14,true,"#153456");
+    g.label("Pinahintulutan ni Nilo si Lira na gamitin",14,211,14,false,"#153456");
+    g.label("ang disenyo ng dahon.",14,229,14,false,"#153456");
+  });
+})(globalThis.ls5Figures);

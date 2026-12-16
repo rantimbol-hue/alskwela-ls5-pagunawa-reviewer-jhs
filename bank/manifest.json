@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "app_id": "JHS_LS5_PagUnawa",
-  "bank_version": "1.0.2",
+  "bank_version": "1.0.3",
   "trial_size": 40,
   "foundation_count": 120,
-  "foundation_sha256": "c37d5aae1a359bb41ab976ca802f9dc161768fa3bd66b98005a4614687786c62",
+  "foundation_sha256": "54ee62a9e6a3f47812ff64b64ab055a8d3808b4d9456e34155312aa9c47ac8c9",
   "foundation_sets": [
     "A",
     "B",
