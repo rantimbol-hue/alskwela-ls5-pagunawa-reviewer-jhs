@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "app_id": "JHS_LS5_PagUnawa",
-  "bank_version": "1.1.0",
+  "bank_version": "1.1.1",
   "trial_size": 40,
   "foundation_count": 120,
   "foundation_sha256": "54ee62a9e6a3f47812ff64b64ab055a8d3808b4d9456e34155312aa9c47ac8c9",
@@ -16,7 +16,7 @@
     {
       "id": "D",
       "file": "bank/sets/set_D_v1.json",
-      "version": "1.0"
+      "version": "1.1"
     }
   ],
   "description": "Append only new sets here. Existing foundation A-C is locked."

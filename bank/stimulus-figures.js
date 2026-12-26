@@ -1,4 +1,4 @@
-/* JHS LS5 Pag-unawa stimuli v4.2.0. Original classroom facsimiles, never live messages.
+/* JHS LS5 Pag-unawa stimuli v4.2.1. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls5Figures = (() => {
   const figures=new Map();
@@ -475,3 +475,25 @@ globalThis.ls5Figures = (() => {
  T('Walang tala tungkol sa sanhi.',12,233)
  })
 })();
+// Approved mobile and report illustrations. Saved trials retain their original context.
+((figures)=>{
+  figures.set('LS5-JHS-139', {
+    width:320, height:201, description:"Sa simula, 5 sa 12 pamilya ang nakagawa ng wastong badyet nang walang gabay. Sa wakas, 9 sa parehong 12 pamilya ang nakagawa nito. Walo ang dumalo sa lahat ng sesyon.",
+    previous:{stimulus:"Sa 12 pamilyang kasali sa pagsasanay, 5 ang nakabuo ng wastong badyet nang walang gabay sa simula at 9 sa wakas. Parehong 12 pamilya ang sinuri. Walo ang dumalo sa lahat ng sesyon.",figure:figures.get('LS5-JHS-139')},
+    draw({box,label,path}) {
+      box(0.0,0.0,320.0,201.0,'#ffffff');
+      box(0.0,0.0,320.0,35.0,'#143653');
+      label("Pagsasanay sa paggawa ng badyet",12.0,24,17,true,'#ffffff');
+      label("Nakagawa ng wastong badyet",12.0,59,16,true,'#143653');
+      label("nang walang gabay",12.0,80,16,true,'#143653');
+      box(10.0,91.0,145.0,66.0,'#edf5fa');
+      box(164.0,91.0,146.0,66.0,'#edf5fa');
+      label("Sa simula",49.0,112,15,false,'#143653');
+      label("Sa wakas",204.44,112,15,false,'#143653');
+      label("5 sa 12",45.25,143,22,true,'#143653');
+      label("9 sa 12",200.25,143,22,true,'#143653');
+      label("Parehong 12 pamilya ang sinuri.",10.0,176,15,false,'#143653');
+      label("8 ang dumalo sa lahat ng sesyon.",10.0,195,15,false,'#143653');
+    }
+  });
+})(globalThis.ls5Figures);
