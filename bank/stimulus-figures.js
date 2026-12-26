@@ -1,4 +1,4 @@
-/* JHS LS5 Pag-unawa stimuli v4.1.4. Original classroom facsimiles, never live messages.
+/* JHS LS5 Pag-unawa stimuli v4.2.0. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls5Figures = (() => {
   const figures=new Map();
@@ -396,3 +396,82 @@ globalThis.ls5Figures = (() => {
     g.label("ang disenyo ng dahon.",14,229,14,false,"#153456");
   });
 })(globalThis.ls5Figures);
+
+// JHS LS5 • Original simulated classroom records and artwork
+(function(){
+ const figures=globalThis.ls5Figures,ink='#153452',teal='#086657',mint='#d6f0e7',white='#ffffff',rust='#964320'
+ const descriptions={
+  "124": "Tala ni Isa. Lunes, binago ang gawain nang walang abiso, nainis at napasigaw. Martes, maagang ibinalita ang pagbabago, kalmado at nagtanong. Miyerkules, biglang binago ang gawain, nainis at umalis.",
+  "130": "Sa unang pagsubok, tama ang 6 sa 10 sukat ni Ben sa loob ng 15 minuto. Sa ikalawa, 8 sa 10 sa loob ng 18 minuto. Sa ikatlo, 9 sa 10 sa loob ng 20 minuto. Magkasinghirap ang mga gawain.",
+  "139": "Sa 12 pamilyang kasali sa pagsasanay, 5 ang nakabuo ng wastong badyet nang walang gabay sa simula at 9 sa wakas. Parehong 12 pamilya ang sinuri. Walo ang dumalo sa lahat ng sesyon.",
+  "147": "Para sa balitaan ng pamilya, si Lolo ay puwede sa tawag sa telepono tuwing 6–7 n.g. at walang internet. Si Aya ay puwede sa tawag o video tuwing 6:30–8 n.g. Pareho silang nais makapag-usap nang sabay.",
+  "149": "Halimbawang pasilidad para sa mga mag-aaral. Silid A, ₱6,000 bawat buwan at 30 mag-aaral bawat gabi. Silid B, ₱8,000 bawat buwan at 45 mag-aaral bawat gabi. Badyet na ₱7,000 bawat buwan at kailangan ng puwesto para sa 28 bawat gabi.",
+  "152": "Sa isang kathang sitio, ang gastos sa bawat ₱100 na kita ay ₱30 sa pagkain, ₱20 sa upa, ₱40 sa tubig na inihahatid at ₱10 sa iba pang gastos.",
+  "154": "Kathang eksibit sa Maynila. Nauna ang guhit ni Ina na bangkang may tatsulok na layag at dalawang guhit sa katawan. Sa pahintulot ni Ina, gumawa si Olan ng palamuti na may parehong bangka na pabaligtad ang direksiyon at may mga alon sa ibaba.",
+  "158": "Sa halimbawang kasunduan ng dalawang bansa, ang benta ng mga lokal na pagawaan sa ibang bansa ay mula ₱2 milyon naging ₱3 milyon. Ang regular na manggagawa ay mula 80 naging 65. Walang ibang datos sa dahilan ng pagbabago."
+}
+ function add(n,height,title,paint){
+ figures.set('LS5-JHS-'+n,{width:320,height,description:descriptions[n],draw(g){
+ const B=(x,y,w,h,c=white)=>g.box(x,y,w,h,c)
+ const T=(s,x,y,z=15,b=false,c=ink)=>g.label(s,x,y,z,b,c)
+ const F=(pts,fill)=>g.path(pts,{fill,closed:true})
+ B(0,0,320,height,'#e8f3fa');B(0,0,320,35,ink);T(title,10,23,16,true,white);T('HALIMBAWA',228,22,12,true,'#ffdc83')
+ const table=(y,cols,rows,h=36)=>rows.forEach((row,i)=>row.forEach((v,j)=>{
+ B(cols[j],y+i*h,cols[j+1]-cols[j]-2,h-2,i?white:mint)
+ v.split('/').forEach((s,l)=>T(s,cols[j]+6,y+i*h+(v.includes('/')?h/2-4+l*18:h/2+5),14.5,!i,i?ink:teal))
+ }))
+ paint(B,T,F,table)
+ }})
+ }
+ add(124,242,'Tala ni Isa',(B,T,F,R)=>{
+ R(43,[6,92,201,316],[['Araw','Pagbabago','Tugon'],['Lunes','Walang/abiso','Nainis at/napasigaw'],['Martes','Maagang/abiso','Kalmado at/nagtanong'],['Miyerkules','Biglaan','Nainis at/umalis']],48)
+ })
+ add(130,224,'Pagsukat ni Ben',(B,T,F,R)=>{
+ T('Magkasinghirap ang mga gawain.',12,60)
+ R(73,[7,113,213,315],[['Pagsubok','Tama sa 10','Minuto'],['Una','6','15'],['Ikalawa','8','18'],['Ikatlo','9','20']])
+ })
+ add(139,237,'Badyet ng pamilya',(B,T,F,R)=>{
+ T('Parehong 12 pamilya ang sinuri.',12,59)
+ T('Nakabuo ng wastong badyet',12,89,16,true)
+ T('nang walang gabay',12,109,16,true)
+ R(121,[8,161,314],[['Sa simula','Sa wakas'],['5 pamilya','9 na pamilya']])
+ T('8 ang dumalo sa lahat ng sesyon.',12,218)
+ })
+ add(147,232,'Usapan ng pamilya',(B,T,F,R)=>{
+ T('Nais nilang mag-usap nang sabay.',11,59)
+ R(72,[7,69,204,315],[['Kasapi','Oras sa gabi','Paraan'],['Lolo','6:00 – 7:00','Tawag lang'],['Aya','6:30 – 8:00','Tawag o/video']],42)
+ T('Walang internet si Lolo.',12,218)
+ })
+ add(149,221,'Silid para sa pag-aaral',(B,T,F,R)=>{
+ T('Badyet: ₱7,000 bawat buwan',12,59,16,true)
+ T('Kailangan: 28 puwesto bawat gabi',12,83)
+ R(95,[8,82,197,314],[['Silid','Buwanang/upa','Puwesto/bawat gabi'],['A','₱6,000','30'],['B','₱8,000','45']],40)
+ })
+ add(152,244,'Gastos ng pamilya',(B,T)=>{
+ T('Sa bawat ₱100 na kita sa sitio',12,61,16,true)
+ B(8,74,304,162)
+ ;[['Pagkain',30],['Upa',20],['Tubig',40],['Iba pa',10]].forEach(([s,v],i)=>{
+ let y=82+i*38;T(s,16,y+18);B(89,y,4.2*v,25,teal);T('₱'+v,96+4.2*v,y+18,15,true)
+ })
+ B(87,78,2,150,ink)
+ })
+ add(154,251,'Eksibit sa Maynila',(B,T,F)=>{
+ T('1  Guhit ni Ina',18,63,15,true);T('2  Likha ni Olan',171,63,15,true)
+ for(let i=0;i<2;i++){
+ const x=82+156*i;B(x-73,75,144,126)
+ const shape=(p,c)=>F(p.map(([u,v])=>[x+(i?-u:u),v]),c)
+ shape([[-58,151],[57,151],[38,177],[-39,177]],ink)
+ B(x+(i?14:-17),85,3,66,ink)
+ shape([[-10,87],[43,145],[-10,145]],rust)
+ for(let j=0;j<2;j++)B(x-29,159+7*j,58,3,white)
+ if(i)for(let k=0;k<4;k++){let a=x-62+31*k;F([[a,191],[a+15,182],[a+31,191],[a+31,196],[a+15,187],[a,196]],teal)}
+ }
+ T('May pahintulot ni Ina ang paggamit',11,222)
+ T('ni Olan ng naunang guhit.',11,241)
+ })
+ add(158,249,'Kalakalan ng 2 bansa',(B,T,F,R)=>{
+ T('Bago at matapos ang kasunduan',12,61,15,true)
+ R(73,[6,125,220,316],[['Sukatan','Bago','Matapos'],['Benta sa labas/ng bansa','₱2 milyon','₱3 milyon'],['Regular na/manggagawa','80','65']],46)
+ T('Walang tala tungkol sa sanhi.',12,233)
+ })
+})();

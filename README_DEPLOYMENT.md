@@ -4,11 +4,13 @@ Bank 1.0.3 updates LS5-JHS-027, LS5-JHS-090. New attempts use the approved curri
 
 **App name:** JHS ALS A&E Reviewer LS 5 - Pag-unawa sa Sarili at Lipunan
 **Home Screen short label:** JHS A&E LS5 Pag-unawa
-**Question bank:** 120 original draft items / 27 curriculum competencies / 3 fixed sets of 40.
+**Question bank:** 160 original items / 27 curriculum competencies / 4 fixed sets of 40.
 
-## Illustrated reviewer v4.1.4
+Bank 1.1.0 adds approved Set D (LS5-JHS-121 through LS5-JHS-160). Its 40 items cover all 27 competencies with 8 illustrations. Sets A–C and saved trials are preserved. The offline installer checks Set D before activation.
 
-Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **Pag-unawa reviewer v4.1.4** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
+## Illustrated reviewer v4.2.0
+
+Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **Pag-unawa reviewer v4.2.0** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
 
 This release checks for app updates on launch and reconnect. Use **Check for updates** on the home screen to check manually. If **Reload reviewer** appears, select it to open the installed update. During a quiz, finish or use **Save & exit** first. The separate question-bank button checks for additional sets.
 
@@ -37,7 +39,7 @@ After approval, publish to the existing `alskwela-ls5-pagunawa-reviewer-jhs` mai
 - sw.js (offline service worker)
 - manifest.webmanifest (installed app metadata)
 - icon-192.png, icon-512.png (Home Screen icons)
-- question_bank_120.json (archived bank; embedded copy is authoritative for this release)
+- question_bank_120.json (archived bank; foundation only)
 - .nojekyll
 
 - bank/stimulus-figures.js (offline visuals and text alternatives for practice and reports)
